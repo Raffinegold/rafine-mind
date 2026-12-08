@@ -481,11 +481,31 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:8px;width:6px;heig
      원장 내부 상담 멘트를 넣지 않습니다 */
   #linkCard,.trial-point{display:none !important}
   .wrap{max-width:100%;padding:0}
-  .card{box-shadow:none !important;border:1px solid #D8E6F0 !important;break-inside:avoid;page-break-inside:avoid}
+  /* 카드 전체에 break-inside:avoid 를 걸면 카드가 한 페이지보다 클 때
+     앞 페이지가 크게 비어 버립니다. 카드는 페이지 넘김을 허용하고,
+     카드 안의 작은 덩어리(항목)만 쪼개지지 않게 합니다. */
+  .card{
+    box-shadow:none !important;border:1px solid #D8E6F0 !important;
+    margin-bottom:10px;padding:14px 16px !important;border-radius:12px !important;
+    break-inside:auto;page-break-inside:auto;
+  }
+  .card.hero{padding:16px 18px !important}
   .grid{display:block}
-  .card{margin-bottom:12px}
-  .result-head{padding-top:0}
-  @page{margin:12mm}
+  .result-head{padding-top:0;margin-bottom:6px}
+  .head-note{margin:6px 0 8px}
+  /* 항목 단위로는 쪼개지지 않게 */
+  .theory-item,.panel,.routine-item,.stage,.trial-step,.axis-block,.code-pill,
+  .gauge,.gauge-row,.pair-row,.hero-chips,.stage-flow,.academy-foot,.disclaimer,
+  .card-tag,.card-title,.card-sub,.radar-box,.combo-title,.bubble,.mini-axis{
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .card-tag,.card-title,.combo-title,.fix-title,h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  .card-title{font-size:18px !important;margin-bottom:4px !important}
+  .card-sub{margin-bottom:8px}
+  .translate,.axis-block,.stage,.routine-item,.panel{margin-bottom:8px !important}
+  .axis-layout{display:block}
+  p,li{orphans:2;widows:2}
+  @page{margin:11mm}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
@@ -724,6 +744,8 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:8px;width:6px;heig
   .basis-band{flex-direction:row;padding:13px 14px;gap:10px}
   .basis-band p{font-size:12px}
   .theory-item{padding:11px 12px}
+  /* 결과지 상단 배지가 한 줄로 길어지면 390px 화면에서 오른쪽이 잘립니다 */
+  .result-badge{white-space:normal;max-width:100%;font-size:11px;line-height:1.5;padding:6px 11px}
 }
 
 @media print{
@@ -2227,7 +2249,7 @@ const COMBOS = {
     var kidName = state.names.kid || "아이";
     var lines = [];
     if(r.mode === "kid"){
-      lines.push("[라피네코딩 아이 기질 간펭 진단]");
+      lines.push("[라피네코딩 아이 기질 간편 진단]");
       lines.push("결과 코드: " + r.code);
       lines.push("아이: " + kidName + " (아이 8문항)");
       lines.push("유형: 아이 " + r.kid.type + " " + kidT.name);
