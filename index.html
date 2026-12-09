@@ -479,7 +479,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:8px;width:6px;heig
   .no-print{display:none !important}
   /* 학부모 배포용 PDF에는 화면에서만 쓰는 카드(클래스 저장 입력칸)와
      원장 내부 상담 멘트를 넣지 않습니다 */
-  #linkCard,.trial-point{display:none !important}
+  #linkCard{display:none !important}
   .wrap{max-width:100%;padding:0}
   /* 카드 전체에 break-inside:avoid 를 걸면 카드가 한 페이지보다 클 때
      앞 페이지가 크게 비어 버립니다. 카드는 페이지 넘김을 허용하고,
@@ -2660,8 +2660,7 @@ function bindLinkCard(r){
           '</ul>' +
         '</div>' +
         '<div class="trial-point">' +
-          '<b>원장이 보는 이 조합의 포인트</b>' +
-          '<p>' + tr.trial.point + '</p>' +
+          '<b>체험수업 예약 안내</b>' +
           '<p style="margin-top:10px;color:var(--muted);font-size:11.8px">체험수업 예약 시 결과 코드 <b style="color:var(--coral-deep)">' + r.code + '</b>를 알려 주시면, 아이 유형에 맞춰 준비해 둡니다.</p>' +
         '</div>' +
       '</div>';
@@ -2832,8 +2831,7 @@ function bindLinkCard(r){
           '</ul>' +
         '</div>' +
         '<div class="trial-point">' +
-          '<b>원장이 보는 이 기질의 포인트</b>' +
-          '<p>' + tr.trial.point + '</p>' +
+          '<b>체험수업 예약 안내</b>' +
           '<p style="margin-top:10px;color:var(--muted);font-size:11.8px">체험수업 예약 시 결과 코드 <b style="color:var(--coral-deep)">' + r.code + '</b>를 알려 주시면, 아이 유형에 맞춰 준비해 둡니다.</p>' +
         '</div>' +
       '</div>');
