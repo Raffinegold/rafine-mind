@@ -2312,11 +2312,24 @@ const COMBOS = {
     return (Math.max.apply(null, v) - Math.min.apply(null, v)) <= 8;
   }
 
-  function basisLine(subject, name, share, flat){
+  /* 가장 높은 경향이 다른 유형과 같은 %로 팽팽할 때, 함께 보여 줄 상대 유형 이름을 찾습니다 */
+  function tiePartner(shares, order, type, types){
+    var top = shares[type];
+    for(var i = 0; i < order.length; i++){
+      var id = order[i];
+      if(id === type) continue;
+      if(shares[id] === top) return types[id].name;
+    }
+    return null;
+  }
+
+  function basisLine(subject, name, share, flat, partner){
     var who = subject ? subject + " " : "";
     var body = flat
       ? '네 가지 경향이 고르게 나타나서, 그중 대표로 <b>' + name + '</b> 경향을 보여 드려요.'
-      : '지금은 <b>' + name + '</b> 경향이 ' + share + '%로 가장 두드러져 보여요.';
+      : partner
+        ? '지금은 <b>' + name + '</b> · <b>' + partner + '</b> 두 경향이 ' + share + '%로 나란히 나타나서, 대표로 <b>' + name + '</b> 쪽을 보여 드려요.'
+        : '지금은 <b>' + name + '</b> 경향이 ' + share + '%로 가장 두드러져 보여요.';
     return '<p class="basis-line">어머님이 체크해 주신 ' + who + '일상 행동 지표로 보면, ' + body +
       ' 확정된 유형이 아니라 지금의 경향입니다.</p>';
   }
@@ -2508,7 +2521,7 @@ function bindLinkCard(r){
       '<div class="pair-row" style="margin-bottom:10px">' +
         '<span class="pair-chip mom"><span class="pe">' + momT.emoji + '</span><span><span class="pl">어머니</span>' + momT.name + '</span></span>' +
       '</div>' +
-      basisLine("", momT.name, r.mom.shares[r.mom.type], sharesFlat(r.mom.shares, MOM_ORDER)) +
+      basisLine("", momT.name, r.mom.shares[r.mom.type], sharesFlat(r.mom.shares, MOM_ORDER), tiePartner(r.mom.shares, MOM_ORDER, r.mom.type, MOM_TYPES)) +
       '<p class="combo-one" style="margin-bottom:10px"><b>' + momT.tagline + '</b></p>' +
       '<p class="axis-read" style="margin-top:0">' + momT.essence + '</p>' +
       typeBars(r.mom, MOM_ORDER, MOM_TYPES, "mom") + flatNote(r.mom, MOM_ORDER) +
@@ -2523,7 +2536,7 @@ function bindLinkCard(r){
       '<div class="pair-row" style="margin-bottom:10px">' +
         '<span class="pair-chip kid"><span class="pe">' + kidT.emoji + '</span><span><span class="pl">아이</span>' + kidT.name + '</span></span>' +
       '</div>' +
-      basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER)) +
+      basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER), tiePartner(r.kid.shares, KID_ORDER, r.kid.type, KID_TYPES)) +
       '<p class="combo-one" style="margin-bottom:10px"><b>' + kidT.tagline + '</b></p>' +
       '<p class="axis-read" style="margin-top:0">' + kidT.essence + '</p>' +
       typeBars(r.kid, KID_ORDER, KID_TYPES, "kid") + flatNote(r.kid, KID_ORDER) +
@@ -2697,7 +2710,7 @@ function bindLinkCard(r){
             '<span class="pair-chip kid"><span class="pe">' + kidT.emoji + '</span><span><span class="pl">아이</span>' + kidT.name + '</span></span>' +
             '<span class="kid-mode-badge">간편 진단 · 아이 8문항</span>' +
           '</div>' +
-          basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER)) +
+          basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER), tiePartner(r.kid.shares, KID_ORDER, r.kid.type, KID_TYPES)) +
           '<h2 class="combo-title">' + kidT.tagline + '</h2>' +
           '<p class="combo-one">' + kidT.essence + '</p>' +
         '</div>' +
@@ -2739,7 +2752,7 @@ function bindLinkCard(r){
       '<div class="pair-row" style="margin-bottom:10px">' +
         '<span class="pair-chip kid"><span class="pe">' + kidT.emoji + '</span><span><span class="pl">아이</span>' + kidT.name + '</span></span>' +
       '</div>' +
-      basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER)) +
+      basisLine("아이의", kidT.name, r.kid.shares[r.kid.type], sharesFlat(r.kid.shares, KID_ORDER), tiePartner(r.kid.shares, KID_ORDER, r.kid.type, KID_TYPES)) +
       '<p class="combo-one" style="margin-bottom:10px"><b>' + kidT.tagline + '</b></p>' +
       '<p class="axis-read" style="margin-top:0">' + kidT.essence + '</p>' +
       typeBars(r.kid, KID_ORDER, KID_TYPES, "kid") + flatNote(r.kid, KID_ORDER) +
